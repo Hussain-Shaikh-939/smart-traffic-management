@@ -1,0 +1,526 @@
+/* =========================
+   MAIN THEME
+========================= */
+
+.shell {
+    --bg: #101216;
+    --side: #1a2130;
+    --card: #121a29;
+    --border: #263244;
+    --text: #e5edf8;
+    --muted: #9cb0c6;
+
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Light Theme */
+
+.shell.light {
+    --bg: #f1f5f9;
+    --side: #e2e8f0;
+    --card: #fff;
+    --border: #cbd5e1;
+    --text: #172033;
+    --muted: #52657b;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+aside {
+    width: 19%;
+    min-width: 170px;
+    background: var(--side);
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+}
+
+.logo {
+    text-align: center;
+    font-size: 27px;
+    height: 55px;
+}
+
+aside button {
+    background: none;
+    border: 1px solid transparent;
+    color: inherit;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 8px;
+    margin: 3px 0;
+}
+
+aside button.selected {
+    border-color: #3989ff;
+    background: var(--bg);
+}
+
+
+/* =========================
+   SYSTEM STATUS
+========================= */
+
+footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding: 17px 4px;
+    color: var(--muted);
+}
+
+footer i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    margin-right: 5px;
+}
+
+footer i.offline {
+    background: #ef4444;
+}
+
+
+/* =========================
+   MAIN CONTENT AND HEADER
+========================= */
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+header {
+    height: 58px;
+    background: var(--side);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    gap: 10px;
+}
+
+header span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+header button {
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 20px;
+}
+
+article {
+    padding: 18px;
+}
+
+
+/* =========================
+   STATISTICS AND CARDS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.stats.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.card small {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 12px;
+}
+
+
+/* =========================
+   DASHBOARD AND INTERSECTION
+========================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+}
+
+.intersection {
+    position: relative;
+    overflow: hidden;
+    background: #10161e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    height: min(60vh, 600px);
+    min-height: 330px;
+}
+
+
+/* =========================
+   ROADS AND LANE MARKINGS
+========================= */
+
+.road,
+.dash {
+    position: absolute;
+}
+
+.road {
+    background: #202938;
+}
+
+.road.vertical {
+    width: 17%;
+    height: 100%;
+    left: 41.5%;
+}
+
+.road.horizontal {
+    height: 28%;
+    width: 100%;
+    top: 36%;
+}
+
+.dash.vertical {
+    height: 100%;
+    left: 50%;
+    border-left: 2px dashed #3b4655;
+}
+
+.dash.horizontal {
+    width: 100%;
+    top: 50%;
+    border-top: 2px dashed #3b4655;
+}
+
+
+/* =========================
+   TRAFFIC SIGNAL CARDS
+========================= */
+
+.signals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.signal b {
+    font-size: 18px;
+}
+
+.signal small {
+    margin-top: 12px;
+}
+
+.lights {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.lights i {
+    width: 17px;
+    height: 17px;
+    background: #292929;
+    border: 2px solid #393939;
+    border-radius: 50%;
+}
+
+/* Red Signal */
+
+.lights .red {
+    background: #ef4444;
+    box-shadow: 0 0 12px #ef4444;
+}
+
+/* Green Signal */
+
+.lights .green {
+    background: #22c55e;
+    box-shadow: 0 0 12px #22c55e;
+}
+
+/* Yellow Signal */
+
+.lights .yellow {
+    background: #eab308;
+    box-shadow: 0 0 12px #eab308;
+}
+
+
+/* =========================
+   TRAFFIC DIRECTIONS
+========================= */
+
+.traffic {
+    position: absolute;
+    overflow: hidden;
+}
+
+.traffic.north,
+.traffic.south {
+    height: 100%;
+    width: 2%;
+    top: 0;
+}
+
+.traffic.north {
+    left: 52%;
+    transform: rotate(180deg);
+}
+
+.traffic.south {
+    left: 46%;
+}
+
+.traffic.east,
+.traffic.west {
+    width: 100%;
+    height: 3%;
+    left: 0;
+}
+
+.traffic.east {
+    top: 43%;
+    transform: rotate(180deg);
+}
+
+.traffic.west {
+    top: 54%;
+}
+
+
+/* =========================
+   VEHICLE DESIGN
+========================= */
+
+.car {
+    position: absolute;
+    background: #22c55e;
+    border-radius: 1px;
+}
+
+.north .car,
+.south .car {
+    width: 60%;
+    height: 5%;
+    left: 20%;
+    top: var(--offset);
+}
+
+.east .car,
+.west .car {
+    height: 65%;
+    width: 3%;
+    top: 15%;
+    left: var(--offset);
+}
+
+
+/* =========================
+   VEHICLE MOVEMENT
+========================= */
+
+.north .moving,
+.south .moving {
+    animation: vertical var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+.east .moving,
+.west .moving {
+    animation: horizontal var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+/* Stopped Vehicles */
+
+.stopped {
+    background: #ef4444;
+}
+
+.north .stopped,
+.south .stopped {
+    top: calc(5% + var(--offset) * .3);
+}
+
+.east .stopped,
+.west .stopped {
+    left: calc(5% + var(--offset) * .3);
+}
+
+
+/* =========================
+   TRAFFIC ANIMATIONS
+========================= */
+
+@keyframes vertical {
+    from {
+        top: -8%;
+    }
+
+    to {
+        top: 105%;
+    }
+}
+
+@keyframes horizontal {
+    from {
+        left: -8%;
+    }
+
+    to {
+        left: 105%;
+    }
+}
+
+
+/* =========================
+   VIOLATION AND EMERGENCY TABLES
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-weight: normal;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.action,
+.danger {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: var(--side);
+    color: var(--text);
+}
+
+.danger {
+    background: #48202c;
+}
+
+
+/* =========================
+   SYSTEM SETTINGS
+========================= */
+
+.settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 720px;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    background: var(--side);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px;
+    border-radius: 5px;
+}
+
+
+/* =========================
+   ANALYTICS GRAPH
+========================= */
+
+.graph {
+    text-align: center;
+    padding: 15px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   ERROR MESSAGES
+========================= */
+
+.error {
+    color: #f87171;
+    margin: 0 0 12px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        height: auto;
+        min-height: 58px;
+        flex-wrap: wrap;
+    }
+
+    .signals {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    aside {
+        min-width: 130px;
+    }
+
+    article {
+        overflow-x: auto;
+    }
+}
