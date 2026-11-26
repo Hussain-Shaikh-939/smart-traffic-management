@@ -3,7 +3,7 @@ import './App.css';
 
 const lanes=['North','East','South','West'],
 pages=['Dashboard','Violations','Emergency','Analytics','Settings'],
-icons=['â—‰','âš ','âœš','âŒ','âš™'];
+icons=['◉','⚠','✚','⌁','⚙'];
 
 const API=(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000');
 
@@ -80,7 +80,7 @@ export default function App(){
     const data=await request('/state');
     if(alive){S(data);E('')}
    }catch(e){
-    if(alive)E('Backend offline â€” start FastAPI on port 8000.')
+    if(alive)E('Backend offline — start FastAPI on port 8000.')
    }finally{
     running=false
    }
@@ -121,7 +121,7 @@ export default function App(){
  return <div className={'shell '+(light?'light':'')}>
 
  <aside>
-  <div className="logo">ðŸš¦</div>
+  <div className="logo">🚦</div>
 
   {pages.map((p,i)=>
    <button key={p}
@@ -140,11 +140,11 @@ export default function App(){
  <main>
 
  <header>
-  <b>â–¦ Smart Traffic Management System</b>
+  <b>▦ Smart Traffic Management System</b>
   <span>
    {clock.toLocaleString()}
    <button onClick={()=>L(!light)}
-    aria-label="Toggle theme">â˜¾</button>
+    aria-label="Toggle theme">☾</button>
   </span>
  </header>
 
@@ -228,16 +228,16 @@ export default function App(){
   }}>
 
    <div>
-    <b>â—‰ AI Vehicle Detection</b>
+    <b>◉ AI Vehicle Detection</b>
     <small style={{marginTop:6}}>
-     YOLOv8 Â· OpenCV Â· MongoDB
+     YOLOv8 · OpenCV · MongoDB
     </small>
    </div>
 
    <button className="action"
     disabled={aiBusy}
     onClick={runDetection}>
-    {aiBusy?'Detecting vehicles...':'â–¶ Run AI Detection'}
+    {aiBusy?'Detecting vehicles...':'▶ Run AI Detection'}
    </button>
 
   </div>
@@ -257,22 +257,22 @@ export default function App(){
 
    <div className="stats" style={{marginTop:14}}>
 
-    <Card label="ðŸš— Cars"
+    <Card label="🚗 Cars"
      value={ai.vehicles.car}/>
 
-    <Card label="ðŸ Motorcycles"
+    <Card label="🏍 Motorcycles"
      value={ai.vehicles.motorcycle}/>
 
-    <Card label="ðŸšŒ Buses"
+    <Card label="🚌 Buses"
      value={ai.vehicles.bus}/>
 
-    <Card label="ðŸšš Trucks"
+    <Card label="🚚 Trucks"
      value={ai.vehicles.truck}/>
 
    </div>
 
    <small style={{color:'#22c55e'}}>
-    âœ“ Detection completed â€” Results saved to MongoDB
+    ✓ Detection completed — Results saved to MongoDB
    </small>
 
   </>}
@@ -299,7 +299,7 @@ export default function App(){
    ].join('\n'),
    'text/csv'
   )}>
-  â–£ Export CSV
+  ▣ Export CSV
  </button>
 
  <Table heads={[
@@ -331,7 +331,7 @@ export default function App(){
  <button className="action"
   disabled={busy||em.some(x=>x.status==='Active')}
   onClick={()=>act('/emergency')}>
-  ÏŸ Simulate Emergency
+  ϟ Simulate Emergency
  </button>
 
  <Table heads={['Time','Lane','Duration (s)','Status']}>
@@ -363,7 +363,7 @@ export default function App(){
 
  <div className="graph">
 
-  <small>â” Total vehicles passed</small>
+  <small>━ Total vehicles passed</small>
 
   <svg viewBox="0 0 700 300" width="100%">
 
@@ -435,7 +435,7 @@ export default function App(){
     if(confirm('Reset all simulation data?'))
      act('/reset')
    }}>
-   âŸ³ Reset All Data
+   ⟳ Reset All Data
   </button>
 
   <button className="action"
@@ -444,7 +444,7 @@ export default function App(){
     JSON.stringify(s,null,2),
     'application/json'
    )}>
-   â†“ Download System Report
+   ↓ Download System Report
   </button>
 
  </div>}
